@@ -12,7 +12,7 @@ import {
  * @param {HTMLElement} divCartasComputadora elemento para mostar las cartas de la computadora
  * @param {Array<String>} deck mazo de cartas
  */
-export const turnoComputadora = (
+export const turnoComputadora = async (
   puntosMinimos,
   deck,
   puntosHTML,
@@ -32,7 +32,7 @@ export const turnoComputadora = (
 
     // Llamamos a la función para agregar la carta en el documento html
     agregarCarta(carta, divCartasComputadora);
-
+    await sleep(1000);
     if (puntosMinimos > 21) {
       break;
     }
@@ -54,3 +54,7 @@ export const turnoComputadora = (
     }
   }, 100);
 };
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
