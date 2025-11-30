@@ -1,0 +1,46 @@
+import { pedirCarta, valorCarta, agregarCarta } from "./";
+/**
+ *Turno computadora
+ * @param {Number} puntosMinimos puntos que necesita para ganar
+ * @param {HTMLElement} puntosHTML elemento para mostar los puntos en el HTML
+ * @param {HTMLElement} divCartasComputadora elemento para mostar las cartas de la computadora
+ * @param {Array<String>} deck mazo de cartas
+ */
+export const turnoComputadora = (
+  puntosMinimos,
+  deck,
+  puntosHTML,
+  divCartasComputadora
+) => {
+  if (!puntosMinimos) throw new Error("Obligatorio tener los puntosMinimos");
+  if (!deck || deck === 0) throw new Error("Se necesita el deck de cartas");
+  if (!puntosHTML) throw new Error("Se necesita el argumento puntosHTML");
+
+  let puntosComputadora = 0;
+  do {
+    const [carta, nDeck] = pedirCarta(deck);
+    deck = nDeck;
+
+    puntosComputadora = puntosComputadora + valorCarta(carta);
+    puntosHTML.innerText = puntosComputadora;
+
+    // Llamamos a la función para agregar la carta en el documento html
+    agregarCarta(carta, divCartasComputadora);
+
+    if (puntosMinimos > 21) {
+      break;
+    }
+  } while (puntosComputadora < puntosMinimos && puntosMinimos <= 21);
+
+  setTimeout(() => {
+    if (puntosComputadora === puntosMinimos) {
+      alert("Nadie gana :(");
+    } else if (puntosMinimos > 21) {
+      alert("Computadora gana");
+    } else if (puntosComputadora > 21) {
+      alert("Jugador Gana");
+    } else {
+      alert("Computadora Gana");
+    }
+  }, 100);
+};
