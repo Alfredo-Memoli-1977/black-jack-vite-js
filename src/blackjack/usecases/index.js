@@ -7,3 +7,5 @@ export { pedirCarta } from "./pedir-carta";
 export { valorCarta } from "./valor-carta";
 export { turnoComputadora } from "./turno-computadora";
 export { agregarCarta } from "./crear-carta-html";
+export { ganadorEs } from "./ganador";
+export { mostrarMensaje } from "./mostrar-mensaje";

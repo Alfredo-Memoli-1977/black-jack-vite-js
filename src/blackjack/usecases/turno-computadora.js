@@ -1,4 +1,10 @@
-import { pedirCarta, valorCarta, agregarCarta } from "./";
+import {
+  pedirCarta,
+  valorCarta,
+  agregarCarta,
+  ganadorEs,
+  mostrarMensaje,
+} from "./";
 /**
  *Turno computadora
  * @param {Number} puntosMinimos puntos que necesita para ganar
@@ -34,13 +40,17 @@ export const turnoComputadora = (
 
   setTimeout(() => {
     if (puntosComputadora === puntosMinimos) {
-      alert("Nadie gana :(");
+      //alert("Nadie gana :(");
+      mostrarMensaje("Empate");
     } else if (puntosMinimos > 21) {
-      alert("Computadora gana");
+      //alert("Computadora gana");
+      ganadorEs("pc");
     } else if (puntosComputadora > 21) {
-      alert("Jugador Gana");
+      //alert("Jugador Gana");
+      ganadorEs("jugador");
     } else {
-      alert("Computadora Gana");
+      //alert("Computadora Gana");
+      ganadorEs("pc");
     }
   }, 100);
 };
